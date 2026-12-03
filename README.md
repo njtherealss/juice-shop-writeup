@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools, curl |
 
-## Progress: 8 / 118
+## Progress: 9 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 1 | Error Handling | A05 Security Misconfiguration | 209 | 5.3 | [→](writeups/security-misconfiguration/error-handling.md) |
 | 1 | Exposed Metrics | A09 Logging and Monitoring Failures | 200 | 5.3 | [→](writeups/observability-failures/exposed-metrics.md) |
 | 1 | Mass Dispel | n/a (UI feature) | n/a | n/a | [→](writeups/miscellaneous/mass-dispel.md) |
+| 1 | Missing Encoding | A03 Injection (output encoding) | 116 | n/a | [→](writeups/improper-input-validation/missing-encoding.md) |
 
 ## OWASP Top 10 coverage
 
@@ -41,7 +42,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 |---|---|
 | A01 Broken Access Control | Confidential Document |
 | A02 Cryptographic Failures | |
-| A03 Injection | DOM XSS, Bonus Payload (same root cause) |
+| A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding |
 | A04 Insecure Design | |
 | A05 Security Misconfiguration | Score Board, Error Handling |
 | A06 Vulnerable and Outdated Components | |
