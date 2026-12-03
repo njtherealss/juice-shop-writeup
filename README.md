@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 20 / 118
+## Progress: 21 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -46,6 +46,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | View Basket | A01 Broken Access Control (IDOR) | 639 | 6.5 | [→](writeups/broken-access-control/view-basket.md) |
 | 2 | Empty User Registration | A04 Insecure Design | 20 | 4.3 | [→](writeups/improper-input-validation/empty-user-registration.md) |
 | 2 | AI Debugging | A01 Broken Access Control | 602, 489 | 5.3 | [→](writeups/broken-access-control/ai-debugging.md) |
+| 2 | Chatbot Prompt Injection | A03 Injection (LLM01) | 77 | 5.4 | [→](writeups/injection/chatbot-prompt-injection.md) |
 
 ## OWASP Top 10 coverage
 
@@ -53,7 +54,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 |---|---|
 | A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging |
 | A02 Cryptographic Failures | |
-| A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin (SQLi) |
+| A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin (SQLi), Chatbot Prompt Injection |
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
 | A05 Security Misconfiguration | Score Board, Error Handling |
 | A06 Vulnerable and Outdated Components | |
