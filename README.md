@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools, curl |
 
-## Progress: 6 / 118
+## Progress: 8 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -32,6 +32,8 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 1 | Bonus Payload | A03 Injection | 79 | 6.1 | [→](writeups/xss/bonus-payload.md) |
 | 1 | Confidential Document | A01 Broken Access Control | 548, 552 | 5.3 | [→](writeups/sensitive-data-exposure/confidential-document.md) |
 | 1 | Error Handling | A05 Security Misconfiguration | 209 | 5.3 | [→](writeups/security-misconfiguration/error-handling.md) |
+| 1 | Exposed Metrics | A09 Logging and Monitoring Failures | 200 | 5.3 | [→](writeups/observability-failures/exposed-metrics.md) |
+| 1 | Mass Dispel | n/a (UI feature) | n/a | n/a | [→](writeups/miscellaneous/mass-dispel.md) |
 
 ## OWASP Top 10 coverage
 
@@ -45,5 +47,5 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | A06 Vulnerable and Outdated Components | |
 | A07 Identification and Authentication Failures | |
 | A08 Software and Data Integrity Failures | |
-| A09 Security Logging and Monitoring Failures | |
+| A09 Security Logging and Monitoring Failures | Exposed Metrics |
 | A10 Server-Side Request Forgery | |
