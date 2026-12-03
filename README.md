@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 19 / 118
+## Progress: 20 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -45,12 +45,13 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | Password Strength | A07 Identification and Authentication Failures | 307, 521 | 9.8 | [→](writeups/broken-authentication/password-strength.md) |
 | 2 | View Basket | A01 Broken Access Control (IDOR) | 639 | 6.5 | [→](writeups/broken-access-control/view-basket.md) |
 | 2 | Empty User Registration | A04 Insecure Design | 20 | 4.3 | [→](writeups/improper-input-validation/empty-user-registration.md) |
+| 2 | AI Debugging | A01 Broken Access Control | 602, 489 | 5.3 | [→](writeups/broken-access-control/ai-debugging.md) |
 
 ## OWASP Top 10 coverage
 
 | Category | Challenges |
 |---|---|
-| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket |
+| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging |
 | A02 Cryptographic Failures | |
 | A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin (SQLi) |
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
