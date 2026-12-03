@@ -22,13 +22,14 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 27 / 118
+## Progress: 28 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
 | 1 | Score Board | A05 Security Misconfiguration | 656 | Info | [→](writeups/miscellaneous/score-board.md) |
 | 1 | DOM XSS | A03 Injection | 79 | 6.1 | [→](writeups/xss/dom-xss.md) |
 | 1 | Privacy Policy | n/a (orientation) | n/a | n/a | [→](writeups/miscellaneous/privacy-policy.md) |
+| 2 | Security Policy | n/a (good practice) | n/a | n/a | [→](writeups/miscellaneous/security-policy.md) |
 | 1 | Bonus Payload | A03 Injection | 79 | 6.1 | [→](writeups/xss/bonus-payload.md) |
 | 1 | Confidential Document | A01 Broken Access Control | 548, 552 | 5.3 | [→](writeups/sensitive-data-exposure/confidential-document.md) |
 | 1 | Error Handling | A05 Security Misconfiguration | 209 | 5.3 | [→](writeups/security-misconfiguration/error-handling.md) |
