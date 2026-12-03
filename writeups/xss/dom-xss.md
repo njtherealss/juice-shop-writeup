@@ -1,56 +1,63 @@
 # DOM XSS
 
-| Category | Difficulty |
-|---|---|
-| XSS | ⭐ |
+| Category | Difficulty | OWASP Top 10 (2021) | CWE | CVSS 3.1 |
+|---|---|---|---|---|
+| XSS | ⭐ | A03 Injection | [CWE-79](https://cwe.mitre.org/data/definitions/79.html) | 6.1 Medium · `AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N` |
 
-## Challenge
+> **TL;DR:** The search term goes from the URL straight into the page as trusted HTML, so a link like
+> `/#/search?q=<iframe src="javascript:alert(`xss`)">` runs JavaScript in the victim's browser. The server never sees the payload.
 
-Perform a DOM XSS attack with `<iframe src="javascript:alert(`xss`)">`.
+## Exploit
 
-## Recon
-
-The search bar puts the search term in the URL (`/#/search?q=...`) and repeats it on the results page ("Search Results – *term*"). To check whether the value is HTML-encoded, I searched for a harmless tag:
-
-```
-<h1>test</h1>
-```
-
-The term was rendered as a real heading instead of literal text. So the input reaches the DOM as HTML, which means it is vulnerable to DOM-based XSS.
-
-## Exploitation
-
-Enter the payload into the search bar:
+Payload, entered in the search bar:
 
 ```html
 <iframe src="javascript:alert(`xss`)">
 ```
 
-The same attack also works as a link, since the payload lives entirely in the URL fragment:
+The same payload as a shareable link (this is what an attacker would send to a victim):
 
 ```
 http://localhost:3000/#/search?q=%3Ciframe%20src%3D%22javascript:alert(%60xss%60)%22%3E
 ```
 
-An alert box with `xss` pops up and the challenge is solved.
+## Root cause in the source
 
-## Why it works
+Juice Shop is open source, so I traced the bug to the exact lines in v20.5.0.
 
-The search component takes the `q` parameter and writes it into the page as trusted HTML. In Angular this happens when a value is passed through `DomSanitizer.bypassSecurityTrustHtml()` and bound with `[innerHTML]`. That bypass turns off Angular's built-in sanitisation, so the `<iframe>` element gets created. Its `src` uses the `javascript:` scheme, which runs the script.
+[`search-result.component.ts#L139-L146`](https://github.com/juice-shop/juice-shop/blob/3869057efb96c296a5ede7999c6f522b4c2075fa/frontend/src/app/search-result/search-result.component.ts#L139-L146)
 
-The source is the URL and the sink is the DOM, and the server never sees the payload. That's what makes it **DOM-based** XSS rather than reflected XSS, and it's why server-side filters or a WAF wouldn't catch it.
+```ts
+let queryParam: string = this.route.snapshot.queryParams.q          // source: the URL
+...
+this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam) // sanitiser switched off
+```
 
-An attacker could send a victim a crafted link and run JavaScript in the victim's session, for example to steal their token from `localStorage`.
+[`search-result.component.html#L11`](https://github.com/juice-shop/juice-shop/blob/3869057efb96c296a5ede7999c6f522b4c2075fa/frontend/src/app/search-result/search-result.component.html#L11)
 
-## Remediation
+```html
+<span id="searchValue" [innerHTML]="searchValue"></span>              <!-- sink: the DOM -->
+```
 
-- Render user input as text, not HTML: use Angular interpolation `{{ value }}` instead of `[innerHTML]`.
-- Never call `bypassSecurityTrust*()` on data the user controls.
-- Add a Content Security Policy that blocks inline scripts and `javascript:` URLs.
+Angular normally strips dangerous HTML from `[innerHTML]` bindings by itself. `bypassSecurityTrustHtml()` tells it to trust the string anyway, so attacker-controlled input from the URL is rendered as raw HTML.
 
-## References
+## Fix
 
-- [OWASP: DOM Based XSS](https://owasp.org/www-community/attacks/DOM_Based_XSS)
-- [OWASP DOM XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html)
-- [Angular Security Guide](https://angular.dev/best-practices/security)
-- [CWE-79](https://cwe.mitre.org/data/definitions/79.html)
+```diff
+- this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam)
++ this.searchValue = queryParam
+```
+
+```diff
+- <span id="searchValue" [innerHTML]="searchValue"></span>
++ <span id="searchValue">{{ searchValue }}</span>
+```
+
+The search term only needs to be shown as text, so interpolation (`{{ }}`) is enough, and it always escapes HTML. Defence in depth: a Content Security Policy without `'unsafe-inline'` would block the `javascript:` URL even if a similar bug came back.
+
+## Detection
+
+This is where DOM XSS differs from reflected XSS. The payload is in the URL **fragment** (after `#`), and **browsers never send the fragment to the server**. So:
+
+- Web server or proxy logs only show `GET /`. Log-based detection and WAF rules can't see this attack at all.
+- What does work is client-side telemetry: a CSP with `report-to` would send a violation report every time the injected `javascript:` URL is blocked.

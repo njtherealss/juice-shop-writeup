@@ -1,40 +1,50 @@
 # Score Board
 
-| Category | Difficulty |
-|---|---|
-| Miscellaneous | ⭐ |
+| Category | Difficulty | OWASP Top 10 (2021) | CWE | CVSS 3.1 |
+|---|---|---|---|---|
+| Miscellaneous | ⭐ | A05 Security Misconfiguration | [CWE-656](https://cwe.mitre.org/data/definitions/656.html) | Informational |
 
-## Challenge
+> **TL;DR:** The "hidden" page is listed in the routing table inside the JavaScript bundle every visitor downloads. Going to `/#/score-board` opens it.
 
-Find the carefully hidden Score Board page.
-
-## Recon
-
-The Score Board isn't linked anywhere in the shop's navigation. Juice Shop is an Angular single-page application, so every client-side route is defined in the JavaScript bundle the browser downloads. Any route the server ships is visible to the user, even if no link points to it.
-
-1. Open DevTools (F12) → **Debugger / Sources** and open `main.js`.
-2. Pretty-print it (`{}`) and search for `path:` or `score`.
-3. The routing table contains an entry for `score-board`.
-
-## Exploitation
-
-Navigate directly to the hidden route:
+## Exploit
 
 ```
 http://localhost:3000/#/score-board
 ```
 
-The page loads and the challenge is marked as solved.
+To find the route without guessing, search the bundle:
 
-## Why it works
+```bash
+curl -s http://localhost:3000/main.js | grep -oE 'path:`[^`]*`' | sort -u
+```
 
-Hiding a page by leaving out a link is **security through obscurity**. Everything in a client-side bundle, including the route list, belongs to the user. Anyone can read it.
+## Root cause in the source
 
-## Remediation
+[`app.routing.ts#L186-L189`](https://github.com/juice-shop/juice-shop/blob/3869057efb96c296a5ede7999c6f522b4c2075fa/frontend/src/app/app.routing.ts#L186-L189)
 
-- Don't rely on hidden URLs to protect anything. Pages that need protection must enforce authorisation **on the server**.
-- If a feature must not be visible to normal users, leave it out of the production bundle entirely (for example with lazy-loaded modules behind a server-side auth check).
+```ts
+{
+  path: 'score-board',
+  component: ScoreBoardComponent
+},
+```
 
-## References
+There's no `canActivate` guard and no link in the UI. The page is "protected" only by nobody knowing the URL. Any route compiled into a single-page app is public information.
 
-- [CWE-656: Reliance on Security Through Obscurity](https://cwe.mitre.org/data/definitions/656.html)
+## Fix
+
+Here the Score Board is meant to be found, so this is a training challenge, not a real bug. The lesson carries over to real apps, though: admin or debug pages hidden only by an unlinked URL. The fix there is:
+
+```diff
+  {
+    path: 'admin-panel',
+    component: AdminPanelComponent,
++   canActivate: [AdminGuard]
+  },
+```
+
+The guard only improves the user experience. The real protection is that **every API the page calls checks authorisation on the server**, because a client-side guard can be bypassed just like a hidden link.
+
+## Detection
+
+Requests for unlinked routes are a classic reconnaissance signal. In real apps, the matching API calls (`/rest/admin/...`) from non-admin sessions are worth alerting on.
