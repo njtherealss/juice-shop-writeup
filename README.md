@@ -20,9 +20,9 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 |---|---|
 | Target | OWASP Juice Shop v20.5.0 (Docker, `localhost:3000`) |
 | Attacker machine | Kali Linux |
-| Tools | Browser DevTools, curl |
+| Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 10 / 118
+## Progress: 11 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 1 | Mass Dispel | n/a (UI feature) | n/a | n/a | [→](writeups/miscellaneous/mass-dispel.md) |
 | 1 | Missing Encoding | A03 Injection (output encoding) | 116 | n/a | [→](writeups/improper-input-validation/missing-encoding.md) |
 | 1 | Outdated Allowlist | A01 Broken Access Control | 601 | 4.3 | [→](writeups/unvalidated-redirects/outdated-allowlist.md) |
+| 1 | Repetitive Registration | A04 Insecure Design | 602 | Low | [→](writeups/improper-input-validation/repetitive-registration.md) |
 
 ## OWASP Top 10 coverage
 
@@ -44,7 +45,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | A01 Broken Access Control | Confidential Document, Outdated Allowlist |
 | A02 Cryptographic Failures | |
 | A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding |
-| A04 Insecure Design | |
+| A04 Insecure Design | Repetitive Registration |
 | A05 Security Misconfiguration | Score Board, Error Handling |
 | A06 Vulnerable and Outdated Components | |
 | A07 Identification and Authentication Failures | |
