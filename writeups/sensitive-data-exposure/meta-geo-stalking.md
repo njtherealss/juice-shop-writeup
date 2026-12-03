@@ -38,6 +38,13 @@ Security questions ("your hometown", "the park you hike in", "your pet's name") 
 
 An answer that the internet already knows is not a second factor at all. This is the same theme as [Login MC SafeSearch](login-mc-safesearch.md): authentication that relies on discoverable personal information.
 
+## Root cause (confirmed in source)
+
+The black-box findings are confirmed by the server code:
+
+- **Uploads are stored unmodified.** Photo-wall images are written straight to disk with `multer`, with no re-encoding or metadata stripping, so the original EXIF (including GPS) is kept and served ([`server.ts#L342`](https://github.com/juice-shop/juice-shop/blob/3869057efb96c296a5ede7999c6f522b4c2075fa/server.ts#L342) → `uploadToDisk`).
+- **The security answer is a location the photo's GPS points to.** John's answer is seeded as a place name (a national forest), so the coordinates in the EXIF resolve directly to the expected answer — the metadata leak and the recovery question line up by design.
+
 ## Fix
 
 **For the metadata leak:**

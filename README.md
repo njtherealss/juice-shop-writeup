@@ -2,10 +2,10 @@
 
 Writeups for [OWASP Juice Shop](https://owasp.org/www-project-juice-shop/), a deliberately insecure web application.
 
-Most Juice Shop writeups stop once the challenge is solved. These go further and follow each bug all the way:
+Most Juice Shop writeups stop once the challenge is solved. These go further and follow each bug all the way. I work **black-box first** — recon and exploitation from the attacker's view (reading `main.js` routes, the Network tab, API responses, and error messages used as an oracle) — and then **confirm the root cause in the open-source code**. Each writeup covers:
 
-1. **Exploit**: a reproducible proof of concept (payload, `curl` command or request)
-2. **Root cause**: the exact vulnerable lines in Juice Shop's source code, linked to a pinned commit
+1. **My approach / Exploit**: how I found and reproduced it, black-box, with a working PoC
+2. **Root cause (confirmed in source)**: the exact vulnerable lines, linked to a pinned commit
 3. **Fix**: a code diff showing how a developer should patch it
 4. **Detection**: what a defender would (or wouldn't) see in logs and monitoring
 
