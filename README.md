@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools, curl |
 
-## Progress: 4 / 118
+## Progress: 6 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -30,16 +30,18 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 1 | DOM XSS | A03 Injection | 79 | 6.1 | [→](writeups/xss/dom-xss.md) |
 | 1 | Privacy Policy | n/a (orientation) | n/a | n/a | [→](writeups/miscellaneous/privacy-policy.md) |
 | 1 | Bonus Payload | A03 Injection | 79 | 6.1 | [→](writeups/xss/bonus-payload.md) |
+| 1 | Confidential Document | A01 Broken Access Control | 548, 552 | 5.3 | [→](writeups/sensitive-data-exposure/confidential-document.md) |
+| 1 | Error Handling | A05 Security Misconfiguration | 209 | 5.3 | [→](writeups/security-misconfiguration/error-handling.md) |
 
 ## OWASP Top 10 coverage
 
 | Category | Challenges |
 |---|---|
-| A01 Broken Access Control | |
+| A01 Broken Access Control | Confidential Document |
 | A02 Cryptographic Failures | |
 | A03 Injection | DOM XSS, Bonus Payload (same root cause) |
 | A04 Insecure Design | |
-| A05 Security Misconfiguration | Score Board |
+| A05 Security Misconfiguration | Score Board, Error Handling |
 | A06 Vulnerable and Outdated Components | |
 | A07 Identification and Authentication Failures | |
 | A08 Software and Data Integrity Failures | |
