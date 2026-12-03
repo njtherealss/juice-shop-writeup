@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 13 / 118
+## Progress: 14 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -39,6 +39,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 1 | Repetitive Registration | A04 Insecure Design | 602 | Low | [→](writeups/improper-input-validation/repetitive-registration.md) |
 | 1 | Web3 Sandbox | A01 Broken Access Control | 489, 425 | 5.3 | [→](writeups/broken-access-control/web3-sandbox.md) |
 | 1 | Zero Stars | A04 Insecure Design | 20, 602 | 4.3 | [→](writeups/improper-input-validation/zero-stars.md) |
+| 2 | Exposed Credentials | A07 Identification and Authentication Failures | 798 | 6.5 | [→](writeups/sensitive-data-exposure/exposed-credentials.md) |
 
 ## OWASP Top 10 coverage
 
@@ -50,7 +51,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | A04 Insecure Design | Repetitive Registration, Zero Stars |
 | A05 Security Misconfiguration | Score Board, Error Handling |
 | A06 Vulnerable and Outdated Components | |
-| A07 Identification and Authentication Failures | |
+| A07 Identification and Authentication Failures | Exposed Credentials |
 | A08 Software and Data Integrity Failures | |
 | A09 Security Logging and Monitoring Failures | Exposed Metrics |
 | A10 Server-Side Request Forgery | |
