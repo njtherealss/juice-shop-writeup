@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 25 / 118
+## Progress: 26 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -51,6 +51,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | Login MC SafeSearch | A07 Identification and Authentication Failures | 521 | 6.5 | [→](writeups/sensitive-data-exposure/login-mc-safesearch.md) |
 | 2 | Meta Geo Stalking | A07 Identification and Authentication Failures | 200, 640 | 7.1 | [→](writeups/sensitive-data-exposure/meta-geo-stalking.md) |
 | 2 | Misplaced IaC Files | A05 Security Misconfiguration | 200, 538 | 5.3 | [→](writeups/security-misconfiguration/misplaced-iac-files.md) |
+| 2 | NFT Takeover | A07 Identification and Authentication Failures | 312, 522 | 7.5 | [→](writeups/sensitive-data-exposure/nft-takeover.md) |
 
 ## OWASP Top 10 coverage
 
@@ -62,7 +63,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
 | A05 Security Misconfiguration | Score Board, Error Handling, Misplaced IaC Files |
 | A06 Vulnerable and Outdated Components | |
-| A07 Identification and Authentication Failures | Exposed Credentials, Password Strength, Login MC SafeSearch, Meta Geo Stalking |
+| A07 Identification and Authentication Failures | Exposed Credentials, Password Strength, Login MC SafeSearch, Meta Geo Stalking, NFT Takeover |
 | A08 Software and Data Integrity Failures | |
 | A09 Security Logging and Monitoring Failures | Exposed Metrics |
 | A10 Server-Side Request Forgery | |
