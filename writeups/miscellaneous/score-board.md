@@ -6,6 +6,10 @@
 
 > **TL;DR:** The "hidden" page is listed in the routing table inside the JavaScript bundle every visitor downloads. Going to `/#/score-board` opens it.
 
+## My approach
+
+The Score Board isn't linked anywhere in the UI. Since Juice Shop is an Angular single-page app, I figured all its client-side routes must be defined in the JavaScript the browser downloads. I opened `main.js` in DevTools, searched it for the routing table and found a `score-board` route that nothing links to.
+
 ## Exploit
 
 ```

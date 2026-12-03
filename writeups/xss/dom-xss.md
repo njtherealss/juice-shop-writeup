@@ -7,6 +7,16 @@
 > **TL;DR:** The search term goes from the URL straight into the page as trusted HTML, so a link like
 > `/#/search?q=<iframe src="javascript:alert(`xss`)">` runs JavaScript in the victim's browser. The server never sees the payload.
 
+## My approach
+
+The search term from the URL is repeated on the results page, so I wanted to know whether it was inserted as text or as HTML. Before trying any script, I searched for a harmless tag:
+
+```html
+<h1>test</h1>
+```
+
+It rendered as a real heading, which confirmed **HTML injection**: my input was being parsed as markup. From there I moved to a payload that runs JavaScript, an `<iframe>` with a `javascript:` URL.
+
 ## Exploit
 
 Payload, entered in the search bar:
