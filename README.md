@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 11 / 118
+## Progress: 12 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -37,12 +37,13 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 1 | Missing Encoding | A03 Injection (output encoding) | 116 | n/a | [→](writeups/improper-input-validation/missing-encoding.md) |
 | 1 | Outdated Allowlist | A01 Broken Access Control | 601 | 4.3 | [→](writeups/unvalidated-redirects/outdated-allowlist.md) |
 | 1 | Repetitive Registration | A04 Insecure Design | 602 | Low | [→](writeups/improper-input-validation/repetitive-registration.md) |
+| 1 | Web3 Sandbox | A01 Broken Access Control | 489, 425 | 5.3 | [→](writeups/broken-access-control/web3-sandbox.md) |
 
 ## OWASP Top 10 coverage
 
 | Category | Challenges |
 |---|---|
-| A01 Broken Access Control | Confidential Document, Outdated Allowlist |
+| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox |
 | A02 Cryptographic Failures | |
 | A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding |
 | A04 Insecure Design | Repetitive Registration |
