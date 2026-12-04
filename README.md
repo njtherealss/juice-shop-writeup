@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 31 / 118
+## Progress: 33 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -43,6 +43,8 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | Exposed Credentials | A07 Identification and Authentication Failures | 798 | 6.5 | [→](writeups/sensitive-data-exposure/exposed-credentials.md) |
 | 2 | Weird Crypto | A02 Cryptographic Failures | 327, 328, 916 | 7.5 | [→](writeups/cryptographic-failures/weird-crypto.md) |
 | 2 | Login Admin | A03 Injection | 89 | 9.8 | [→](writeups/injection/login-admin.md) |
+| 3 | Login Jim | A03 Injection | 89 | 9.8 | [→](writeups/injection/login-jim.md) |
+| 3 | Login Bender | A03 Injection | 89 | 9.8 | [→](writeups/injection/login-bender.md) |
 | 2 | Admin Section | A01 Broken Access Control | 284, 668 | 6.5 | [→](writeups/broken-access-control/admin-section.md) |
 | 2 | Password Strength | A07 Identification and Authentication Failures | 307, 521 | 9.8 | [→](writeups/broken-authentication/password-strength.md) |
 | 2 | View Basket | A01 Broken Access Control (IDOR) | 639 | 6.5 | [→](writeups/broken-access-control/view-basket.md) |
@@ -64,7 +66,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 |---|---|
 | A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging, Five-Star Feedback, Forged Feedback |
 | A02 Cryptographic Failures | Weird Crypto |
-| A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin (SQLi), Chatbot Prompt Injection |
+| A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin / Login Jim / Login Bender (SQLi, same root cause), Chatbot Prompt Injection |
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
 | A05 Security Misconfiguration | Score Board, Error Handling, Misplaced IaC Files |
 | A06 Vulnerable and Outdated Components | |

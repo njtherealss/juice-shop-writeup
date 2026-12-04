@@ -6,6 +6,8 @@
 
 > **TL;DR:** The login endpoint builds its SQL query by pasting the email field straight into the query string. Entering `' OR 1=1 --` as the email closes the string, makes the `WHERE` always true, and comments out the password check. The query returns the first user (the admin), logging you in with no password.
 
+> Part of the **SQLi login set**: **Login Admin** · [Login Jim](login-jim.md) · [Login Bender](login-bender.md). One unparameterised query (`login.ts#L34`) lets you authenticate as *anyone* — the admin via `' OR 1=1 --`, or a specific user by naming their email (`jim@juice-sh.op'--`).
+
 ## My approach
 
 1. **Probe.** I put a single `'` in the email field and submitted. The `POST /rest/user/login` request returned **500**. An error from one quote means the input reached the SQL query and broke its syntax, so the field is injectable.
