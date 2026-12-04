@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 28 / 118
+## Progress: 29 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -51,6 +51,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | Five-Star Feedback | A01 Broken Access Control | 285 | 6.5 | [→](writeups/broken-access-control/five-star-feedback.md) |
 | 2 | Login MC SafeSearch | A07 Identification and Authentication Failures | 521 | 6.5 | [→](writeups/sensitive-data-exposure/login-mc-safesearch.md) |
 | 2 | Meta Geo Stalking | A07 Identification and Authentication Failures | 200, 640 | 7.1 | [→](writeups/sensitive-data-exposure/meta-geo-stalking.md) |
+| 2 | Visual Geo Stalking | A07 Identification and Authentication Failures | 200, 640 | 7.1 | [→](writeups/sensitive-data-exposure/visual-geo-stalking.md) |
 | 2 | Misplaced IaC Files | A05 Security Misconfiguration | 200, 538 | 5.3 | [→](writeups/security-misconfiguration/misplaced-iac-files.md) |
 | 2 | NFT Takeover | A07 Identification and Authentication Failures | 312, 522 | 7.5 | [→](writeups/sensitive-data-exposure/nft-takeover.md) |
 | 2 | Password Hash Leak | A07 Identification and Authentication Failures | 200, 916 | 7.5 | [→](writeups/sensitive-data-exposure/password-hash-leak.md) |
@@ -65,7 +66,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
 | A05 Security Misconfiguration | Score Board, Error Handling, Misplaced IaC Files |
 | A06 Vulnerable and Outdated Components | |
-| A07 Identification and Authentication Failures | Exposed Credentials, Password Strength, Login MC SafeSearch, Meta Geo Stalking, NFT Takeover, Password Hash Leak |
+| A07 Identification and Authentication Failures | Exposed Credentials, Password Strength, Login MC SafeSearch, Meta Geo Stalking, Visual Geo Stalking, NFT Takeover, Password Hash Leak |
 | A08 Software and Data Integrity Failures | |
 | A09 Security Logging and Monitoring Failures | Exposed Metrics |
 | A10 Server-Side Request Forgery | |

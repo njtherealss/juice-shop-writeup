@@ -6,6 +6,8 @@
 
 > **TL;DR:** A photo John posted to the Photo Wall still contains its **EXIF GPS metadata**. Reading those coordinates reveals the location that answers his security question, which then lets you reset his password via Forgot Password — without ever knowing it.
 
+> This is the **metadata twin** of [Visual Geo Stalking](visual-geo-stalking.md). Same attack and root cause; there the location is visible *in the photo*, here it hides in the *EXIF*.
+
 ## My approach
 
 The challenge target is **John**, "who enjoys hiking in the park". I found his photo on the **Photo Wall**, downloaded it, and inspected its **metadata**. The image carried **GPS coordinates** in its EXIF data. I looked those coordinates up on a map to identify the place, used that as the answer to his **security question**, and reset his password through the **Forgot Password** flow.
