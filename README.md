@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 33 / 118
+## Progress: 34 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -49,6 +49,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | Password Strength | A07 Identification and Authentication Failures | 307, 521 | 9.8 | [→](writeups/broken-authentication/password-strength.md) |
 | 2 | View Basket | A01 Broken Access Control (IDOR) | 639 | 6.5 | [→](writeups/broken-access-control/view-basket.md) |
 | 2 | Empty User Registration | A04 Insecure Design | 20 | 4.3 | [→](writeups/improper-input-validation/empty-user-registration.md) |
+| 3 | Admin Registration | A01 Broken Access Control | 915, 269 | 9.8 | [→](writeups/improper-input-validation/admin-registration.md) |
 | 2 | AI Debugging | A01 Broken Access Control | 602, 489 | 5.3 | [→](writeups/broken-access-control/ai-debugging.md) |
 | 2 | Chatbot Prompt Injection | A03 Injection (LLM01) | 77 | 5.4 | [→](writeups/injection/chatbot-prompt-injection.md) |
 | 2 | Five-Star Feedback | A01 Broken Access Control | 285 | 6.5 | [→](writeups/broken-access-control/five-star-feedback.md) |
@@ -64,7 +65,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 
 | Category | Challenges |
 |---|---|
-| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging, Five-Star Feedback, Forged Feedback |
+| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging, Five-Star Feedback, Forged Feedback, Admin Registration |
 | A02 Cryptographic Failures | Weird Crypto |
 | A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin / Login Jim / Login Bender (SQLi, same root cause), Chatbot Prompt Injection |
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
