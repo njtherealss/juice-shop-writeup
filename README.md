@@ -22,7 +22,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | Attacker machine | Kali Linux |
 | Tools | Browser DevTools (Network, Console, Debugger), curl |
 
-## Progress: 30 / 118
+## Progress: 31 / 118
 
 | ⭐ | Challenge | OWASP Top 10 | CWE | CVSS | Writeup |
 |---|---|---|---|---|---|
@@ -50,6 +50,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 | 2 | AI Debugging | A01 Broken Access Control | 602, 489 | 5.3 | [→](writeups/broken-access-control/ai-debugging.md) |
 | 2 | Chatbot Prompt Injection | A03 Injection (LLM01) | 77 | 5.4 | [→](writeups/injection/chatbot-prompt-injection.md) |
 | 2 | Five-Star Feedback | A01 Broken Access Control | 285 | 6.5 | [→](writeups/broken-access-control/five-star-feedback.md) |
+| 3 | Forged Feedback | A01 Broken Access Control | 639, 915 | 5.3 | [→](writeups/broken-access-control/forged-feedback.md) |
 | 2 | Login MC SafeSearch | A07 Identification and Authentication Failures | 521 | 6.5 | [→](writeups/sensitive-data-exposure/login-mc-safesearch.md) |
 | 2 | Meta Geo Stalking | A07 Identification and Authentication Failures | 200, 640 | 7.1 | [→](writeups/sensitive-data-exposure/meta-geo-stalking.md) |
 | 2 | Visual Geo Stalking | A07 Identification and Authentication Failures | 200, 640 | 7.1 | [→](writeups/sensitive-data-exposure/visual-geo-stalking.md) |
@@ -61,7 +62,7 @@ Each finding is also rated with OWASP Top 10 (2021), CWE and CVSS 3.1.
 
 | Category | Challenges |
 |---|---|
-| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging, Five-Star Feedback |
+| A01 Broken Access Control | Confidential Document, Outdated Allowlist, Web3 Sandbox, Admin Section, View Basket, AI Debugging, Five-Star Feedback, Forged Feedback |
 | A02 Cryptographic Failures | Weird Crypto |
 | A03 Injection | DOM XSS, Bonus Payload (same root cause), Missing Encoding, Login Admin (SQLi), Chatbot Prompt Injection |
 | A04 Insecure Design | Repetitive Registration, Zero Stars, Empty User Registration |
